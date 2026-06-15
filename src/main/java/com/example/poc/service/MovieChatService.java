@@ -278,6 +278,8 @@ public class MovieChatService {
     }
 
     /**
+     * WARNING : Put LLM calls in infinite loop
+     *
      * Strict tool-only mode: uses OpenAiChatOptions.toolChoice("required") so the LLM must use tool output,
      * and the system prompt provides a deterministic NOT_FOUND JSON in case the tool reports not found.
      */
