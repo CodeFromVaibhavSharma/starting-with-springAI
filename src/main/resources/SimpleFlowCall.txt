@@ -1,0 +1,41 @@
+A simple LLM Call flow in Spring AI
+builder.build()
+        |
+        v
+   ChatClient
+        |
+        v
+     prompt()
+        |
+        v
+PromptRequestSpec
+        |
+        v
+   user(question)
+        |
+        v
+Creates UserMessage
+        |
+        v
+      call()
+        |
+        v
+Creates Prompt
+        |
+        v
+Creates ChatCompletionRequest
+        |
+        v
+OpenAIChatModel.call()
+        |
+        v
+OpenAI API
+        |
+        v
+ChatResponse
+        |
+        v
+content()
+        |
+        v
+String

@@ -1,0 +1,480 @@
+{
+  "info": {
+    "_postman_id": "52373cd9-416a-4331-b9cc-f0b05d518234",
+    "name": "SpringAI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52658033",
+    "_collection_link": "https://go.postman.co/collection/52658033-52373cd9-416a-4331-b9cc-f0b05d518234?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "New Request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"genre\":\"Science Fiction\",\"audience\":\"family\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/movies/request?conversationId=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "movies",
+            "request"
+          ],
+          "query": [
+            {
+              "key": "conversationId",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SimpleAsk",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/movies/simpleAsk?question=Tell Me about Intersteller",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "movies",
+            "simpleAsk"
+          ],
+          "query": [
+            {
+              "key": "question",
+              "value": "Tell Me about Intersteller"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "AskWithTool",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/movies/ask?question=Tell Me about Intersteller",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "movies",
+            "ask"
+          ],
+          "query": [
+            {
+              "key": "question",
+              "value": "Tell Me about Intersteller"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ChatMemory",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/movies/chat?message=who directed it&conversationId=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "movies",
+            "chat"
+          ],
+          "query": [
+            {
+              "key": "message",
+              "value": "who directed it"
+            },
+            {
+              "key": "conversationId",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "StructuredOutput",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/movies/recommend?message=Suggest a Comedy movie&conversationId=2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "movies",
+            "recommend"
+          ],
+          "query": [
+            {
+              "key": "message",
+              "value": "Suggest a Comedy movie"
+            },
+            {
+              "key": "conversationId",
+              "value": "2"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SimpleRequest",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"genre\":\"Science Fiction\",\"audience\":\"family\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/movies/request?conversationId=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "movies",
+            "request"
+          ],
+          "query": [
+            {
+              "key": "conversationId",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SimpleRequestFailCase",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"genre\":\"IronMan\",\"audience\":\"family\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/movies/requestFromTool?conversationId=2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "movies",
+            "requestFromTool"
+          ],
+          "query": [
+            {
+              "key": "conversationId",
+              "value": "2"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SimpleRequestLLMFIX",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"genre\":\"Action\",\"audience\":\"family\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/movies/requestFromToolWithLLM?conversationId=3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "movies",
+            "requestFromToolWithLLM"
+          ],
+          "query": [
+            {
+              "key": "conversationId",
+              "value": "3"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "OpenAiConfig",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"genre\":\"Action\",\"audience\":\"family\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/movies/requestFromToolStrict?conversationId=4",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "movies",
+            "requestFromToolStrict"
+          ],
+          "query": [
+            {
+              "key": "conversationId",
+              "value": "4"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SimpleRequestLLMNotFound",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"genre\":\"Action\",\"audience\":\"family\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/movies/requestFromToolWithoutLLMFallback?conversationId=3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "movies",
+            "requestFromToolWithoutLLMFallback"
+          ],
+          "query": [
+            {
+              "key": "conversationId",
+              "value": "3"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "askWithRAG",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"genre\":\"Science Fiction\",\"audience\":\"family\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/movies/askWithRag?question=tell me about Cindrella",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "movies",
+            "askWithRag"
+          ],
+          "query": [
+            {
+              "key": "question",
+              "value": "tell me about Cindrella"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "askWithRAGUpdated",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"genre\":\"Science Fiction\",\"audience\":\"family\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/movies/askWithRagUpdated?question=tell me about Inception",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "movies",
+            "askWithRagUpdated"
+          ],
+          "query": [
+            {
+              "key": "question",
+              "value": "tell me about Inception"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "askWithRAGAdvisor",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"genre\":\"Science Fiction\",\"audience\":\"family\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/movies/askWithRagAdvisor?question=tell me about Inception",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "movies",
+            "askWithRagAdvisor"
+          ],
+          "query": [
+            {
+              "key": "question",
+              "value": "tell me about Inception"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
